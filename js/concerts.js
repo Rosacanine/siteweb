@@ -1,4 +1,5 @@
-// Concerts : la liste est dans content/concerts.json.
+// Concerts : la liste courante est dans content/concerts.json (celle que modifie le CMS),
+// les concerts des années précédentes sont dans content/concerts-archive.json (même format).
 // "À venir" et "passés" sont calculés avec la date du jour : il n'y a rien à déplacer à la main.
 //
 // Format d'une ligne : { "date": "2026-12-12", "endDate": "2026-12-14", "venue": "Salle", "city": "Ville (31)" }
@@ -131,12 +132,22 @@
         document.head.appendChild(script);
     }
 
-    fetch('content/concerts.json')
-        .then((response) => {
-            if (!response.ok) throw new Error(`HTTP ${response.status}`);
+    function loadConcerts(url) {
+        return fetch(url).then((response) => {
+            if (!response.ok) throw new Error(`${url} : HTTP ${response.status}`);
             return response.json();
-        })
-        .then((concerts) => {
+        });
+    }
+
+    // L'archive est facultative : si elle manque, on affiche quand même la liste courante.
+    const archive = loadConcerts('content/concerts-archive.json').catch((error) => {
+        console.warn('Archive des concerts indisponible', error);
+        return [];
+    });
+
+    Promise.all([loadConcerts('content/concerts.json'), archive])
+        .then(([current, archived]) => {
+            const concerts = current.concat(archived);
             const valid = concerts.filter((concert) => {
                 const ok = isValidConcert(concert);
                 if (!ok) console.warn('Concert ignoré, ligne invalide :', concert);

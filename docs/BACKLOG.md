@@ -3,15 +3,12 @@
 Ideas and postponed work. Done items are removed. Context is in `docs/AUDIT.md`.
 
 ## Player
-- **Album switcher for visitors.** `content/player.json` already accepts several albums; the page only shows the one named
-  in `active`. Add a small selector (tabs or buttons under the cover) that rebuilds cover and tracklist.
-- **Real "D'un trait" MP3s.** `content/player.json` has a placeholder "D'un trait" album (cover in place) that reuses the
-  five "Une place" MP3s. Replace the `file` entries with the real tracks, in `media/music/`.
-- **MP3 at 320 kbps** if the WAV masters are found (current files are 160 kbps).
+- **MP3 at 320 kbps**: current files are 160 kbps. WAV masters exist for "D'un trait" (outside the repository), not for "Une place".
 
 ## Content editing
-- **Pages CMS** (`.pages.yml`) with forms for `concerts.json`, `bio.json` and `player.json`. Each editor needs a GitHub
-  account with write access.
+- Pages CMS is set up (`.pages.yml`, guide in `docs/guide-editeur.md`). Left to do: install the GitHub App on the
+  repository, invite the editors, and check that an invited editor without a GitHub account can sign in.
+- Concerts: run `scripts/archive_concerts.py` from time to time (README) to keep the CMS list short.
 - Home bio still says "un nouvel EP est annoncé" although "Une place" is out.
 
 ## Images

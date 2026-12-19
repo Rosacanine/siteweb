@@ -104,10 +104,15 @@ a:hover {
     max-width: 360px;
 }
 
-/* FIXATION DU LECTEUR EN STICKY */
+/* FIXATION DU LECTEUR EN STICKY : la colonne reste visible sous l'en-tête. Si elle est plus haute que l'écran
+   (lecteur + plateformes), elle défile toute seule, sans qu'il faille aller au bas de la page. */
 .sticky-player {
     position: sticky;
     top: 200px;
+    max-height: calc(100vh - 220px);
+    overflow-y: auto;
+    scrollbar-width: thin;
+    scrollbar-color: var(--bordure-forte) transparent;
 }
 
 /* ═══════════════════════════════════════════
@@ -246,6 +251,89 @@ a:hover {
 /* ═══════════════════════════════════════════
    LECTEUR AUDIO STICKY (COLONNE DROITE)
    ═══════════════════════════════════════════ */
+/* ═══════════════════════════════════════════
+   POINTS ET FLÈCHES (communs au carrousel de photos et au choix de l'album du lecteur)
+   ═══════════════════════════════════════════ */
+.dots {
+    display: flex;
+    justify-content: center;
+    padding: 5px 0;
+}
+
+/* Vide, donc caché : un seul album, ou photos pas encore chargées */
+.dots:empty {
+    display: none;
+}
+
+.dot {
+    position: relative;
+    height: 8px;
+    width: 8px;
+    padding: 0;
+    border: 0;
+    border-radius: 4px;
+    background-color: var(--gris-moyen);
+    margin: 4px;
+    cursor: pointer;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.6);
+    transition: all 0.2s ease;
+}
+
+/* Zone de toucher agrandie (16 x 32 px) sans changer l'aspect des points */
+.dot::after {
+    content: "";
+    position: absolute;
+    inset: -12px -4px;
+}
+
+/* Survol : seulement sur les appareils qui ont une souris. Sur téléphone, le dernier point touché
+   resterait coloré (survol "collant") et se confondrait avec le point actif. */
+@media (hover: hover) {
+    .dot:hover {
+        background-color: var(--rose-hover);
+    }
+}
+
+/* Point actif : rose plein et allongé (la forme le distingue, pas seulement la couleur) */
+.dot.active {
+    width: 20px;
+    background-color: var(--rose);
+}
+
+/* Flèches rondes : centrées en hauteur sur leur conteneur (position: relative), placées par l'identifiant */
+.nav-btn {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: rgba(0, 0, 0, 0.5);
+    color: var(--rose);
+    cursor: pointer;
+    transition: opacity 0.2s ease;
+}
+
+.nav-btn svg {
+    display: block;
+    width: 28px;
+    height: 28px;
+    margin: auto;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 48px;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+@media (hover: hover) {
+    .nav-btn:hover {
+        opacity: 0.8;
+    }
+}
+
 .player {
     background-color: var(--noir-alt);
     padding: 20px;
@@ -258,10 +346,30 @@ a:hover {
 }
 
 .player .cover {
+    position: relative;
     width: 100%;
     max-width: 220px;
     margin: 0 auto;
     aspect-ratio: 1 / 1; /* réserve la place avant le chargement de la pochette */
+}
+
+/* Flèches du choix de l'album : à côté de la pochette, dans la marge libre de la carte */
+.player .album-nav {
+    width: 28px;
+    height: 28px;
+}
+
+.player .album-nav svg {
+    width: 18px;
+    height: 18px;
+}
+
+#album-prev {
+    right: calc(100% + 4px);
+}
+
+#album-next {
+    left: calc(100% + 4px);
 }
 
 .player .cover img {
@@ -648,12 +756,12 @@ a:hover {
     }
 }
 
-/* Toutes les photos au format 4/3 : la photo 16/9 est recadrée sur les côtés au lieu d'être déformée */
+/* Cadre 4/3 pour toutes les photos : une photo d'un autre format s'affiche en entier, avec des bandes noires autour */
 .slide {
     flex: none;
     width: 100%;
     aspect-ratio: 4 / 3;
-    object-fit: cover;
+    object-fit: contain;
     scroll-snap-align: start;
 }
 
@@ -662,79 +770,7 @@ a:hover {
     height: 0;
 }
 
-.slider__indicators {
-    display: flex;
-    justify-content: center;
-    padding: 5px 0;
-}
-
-.indicator {
-    position: relative;
-    height: 8px;
-    width: 8px;
-    border-radius: 4px;
-    background-color: var(--gris-moyen);
-    margin: 4px;
-    cursor: pointer;
-    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.6);
-    transition: all 0.2s ease;
-}
-
-/* Zone de toucher agrandie (16 x 32 px) sans changer l'aspect des points */
-.indicator::after {
-    content: "";
-    position: absolute;
-    inset: -12px -4px;
-}
-
-/* Survol : seulement sur les appareils qui ont une souris. Sur téléphone, le dernier point touché
-   resterait coloré (survol "collant") et se confondrait avec le point actif. */
-@media (hover: hover) {
-    .indicator:hover {
-        background-color: var(--rose-hover);
-    }
-}
-
-/* Point actif : rose plein et allongé (la forme le distingue, pas seulement la couleur) */
-.indicator.active {
-    width: 20px;
-    background-color: var(--rose);
-}
-
-/* Flèches posées sur les bords de la photo (cachées sur tablette et téléphone, où l'on fait glisser) */
-.nav-btn {
-    position: absolute;
-    top: calc(50% - 20px);
-    transform: translateY(-50%);
-    width: 44px;
-    height: 44px;
-    padding: 0;
-    border: 0;
-    border-radius: 50%;
-    background: rgba(0, 0, 0, 0.5);
-    color: var(--rose);
-    cursor: pointer;
-    transition: opacity 0.2s ease;
-}
-
-.nav-btn svg {
-    display: block;
-    width: 28px;
-    height: 28px;
-    margin: auto;
-    fill: none;
-    stroke: currentColor;
-    stroke-width: 48px;
-    stroke-linecap: round;
-    stroke-linejoin: round;
-}
-
-@media (hover: hover) {
-    .nav-btn:hover {
-        opacity: 0.8;
-    }
-}
-
+/* Flèches sur les bords de la photo (cachées sur tablette et téléphone, où l'on fait glisser) */
 #goback-btn {
     left: 12px;
 }
@@ -875,9 +911,11 @@ a:hover {
 
     .sticky-player {
         position: static;
+        max-height: none;
+        overflow-y: visible;
     }
 
-    .nav-btn {
+    .slider-wrap .nav-btn {
         display: none;
     }
 

@@ -1,8 +1,26 @@
 [
-  "images/photos/rc-e.webp",
-  "images/photos/rc-photo-bio.webp",
-  "images/photos/rc-g.webp",
-  "images/photos/rc-a.webp",
-  "images/photos/rc-b.webp",
-  "images/photos/rc-l.webp"
+  {
+    "src": "images/photos/rc-e.webp",
+    "alt": ""
+  },
+  {
+    "src": "images/photos/rc-photo-bio.webp",
+    "alt": ""
+  },
+  {
+    "src": "images/photos/rc-g.webp",
+    "alt": ""
+  },
+  {
+    "src": "images/photos/rc-a.webp",
+    "alt": ""
+  },
+  {
+    "src": "images/photos/rc-b.webp",
+    "alt": ""
+  },
+  {
+    "src": "images/photos/rc-l.webp",
+    "alt": ""
+  }
 ]
