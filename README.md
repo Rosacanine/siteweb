@@ -19,6 +19,8 @@ https://rosacanine.fr : site statique (HTML, CSS, JavaScript), sans build, publi
 Un concert : `{ "date": "2026-12-12", "venue": "Festival Panissal", "city": "La Salvetat Peyralès (12)" },`
 (`date` au format AAAA-MM-JJ, `endDate` facultatif pour une résidence, `city` peut être `""`).
 
+Affichage des concerts passés : ceux des **3 derniers mois** sont toujours visibles, les plus anciens sont derrière le bouton **+**. Pour changer la durée : `RECENT_MONTHS` en haut de `js/concerts.js`.
+
 Une photo : `{ "src": "images/photos/rc-e.webp", "alt": "" },` (déposer d'abord le fichier dans `images/photos/`).
 
 Un album du lecteur (`active`, en haut du fichier, est l'`id` de l'album affiché à l'ouverture) :

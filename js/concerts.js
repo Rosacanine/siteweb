@@ -7,7 +7,12 @@
 //   endDate  facultatif, dernier jour d'un concert ou d'une résidence sur plusieurs jours
 //   venue    lieu
 //   city     ville, peut rester vide
+//
+// Concerts passés : ceux des RECENT_MONTHS derniers mois sont toujours affichés, sous les concerts à venir.
+// Les plus anciens sont derrière le bouton "+" de la section. Pour changer la durée, modifier ce nombre.
 (() => {
+    const RECENT_MONTHS = 3;
+
     // ─── Fonctions simples, testées avec node --test ───
 
     const monthNames = ['Janvier', 'Février', 'Mars', 'Avril', 'Mai', 'Juin', 'Juillet',
@@ -51,6 +56,15 @@
         };
     }
 
+    // Sépare les concerts passés (du plus récent au plus ancien) : "recent" = fini depuis moins de `months` mois.
+    function splitRecentPast(pastConcerts, today, months) {
+        const limit = new Date(today.getFullYear(), today.getMonth() - months, today.getDate());
+        return {
+            recent: pastConcerts.filter((concert) => lastDay(concert) >= limit),
+            older: pastConcerts.filter((concert) => lastDay(concert) < limit)
+        };
+    }
+
     function isValidConcert(concert) {
         const isIsoDate = (text) => /^\d{4}-\d{2}-\d{2}$/.test(text);
         return Boolean(concert) && isIsoDate(concert.date) && typeof concert.venue === 'string'
@@ -75,7 +89,7 @@
     }
 
     if (typeof module !== 'undefined') {
-        module.exports = { formatDateRange, splitConcerts, isValidConcert, buildMusicEvents };
+        module.exports = { formatDateRange, splitConcerts, splitRecentPast, isValidConcert, buildMusicEvents };
     }
     if (typeof document === 'undefined') return;
 
@@ -115,6 +129,7 @@
         container.textContent = '';
 
         if (concerts.length === 0) {
+            if (!emptyMessage) return;
             const message = document.createElement('p');
             message.className = 'concerts-empty';
             message.textContent = emptyMessage;
@@ -153,9 +168,16 @@
                 if (!ok) console.warn('Concert ignoré, ligne invalide :', concert);
                 return ok;
             });
-            const { upcoming, past } = splitConcerts(valid, startOfDay(new Date()));
+            const today = startOfDay(new Date());
+            const { upcoming, past } = splitConcerts(valid, today);
+            const { recent, older } = splitRecentPast(past, today, RECENT_MONTHS);
             renderConcerts('concerts-avenir', upcoming, 'Aucun concert annoncé pour le moment.');
-            renderConcerts('concerts-passes', past, 'Aucun concert passé.');
+            renderConcerts('concerts-recents', recent, '');
+            renderConcerts('concerts-passes', older, '');
+            // Trait de séparation : sous "à venir" s'il y a des concerts récents, sinon devant les anciens
+            document.getElementById('concerts-recents-bloc').hidden = recent.length === 0;
+            document.getElementById('concerts-separateur-anciens').hidden = recent.length > 0;
+            document.getElementById('concerts-toggle').hidden = older.length === 0;
             publishMusicEvents(upcoming);
         })
         .catch((error) => {
