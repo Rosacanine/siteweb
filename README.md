@@ -58,7 +58,7 @@ python3 serve.py        # Windows : py serve.py
 
 Ouvrir http://localhost:8000 (arrêt : `Ctrl+C`). Ne pas ouvrir `index.html` par double-clic. Utiliser `serve.py` et non `python -m http.server` : seul `serve.py` permet de se positionner dans un morceau.
 
-À contrôler : concerts et bio, bouton **+** de la bio et des concerts passés, carrousel, lecteur (clic sur un titre, barre de position, changement d'album), logos des plateformes, console (F12) sans erreur rouge.
+À contrôler : concerts et bio, boutons **+** de la bio et des anciens concerts, carrousel, lecteur (clic sur un titre, barre de position, changement d'album), logos des plateformes, console (F12) sans erreur rouge.
 
 ## 3. Mettre en ligne
 
