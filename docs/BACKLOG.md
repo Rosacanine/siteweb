@@ -9,8 +9,9 @@ Ideas and postponed work. Done items are removed. Context is in `docs/AUDIT.md`.
 - **MP3 at 320 kbps** if the WAV masters are found (current files are 160 kbps).
 
 ## Content editing
-- **Pages CMS** (`.pages.yml`) with forms for `concerts.json`, `bio.json` and `player.json`. Each editor needs a GitHub
-  account with write access.
+- Pages CMS is set up (`.pages.yml`, guide in `docs/guide-editeur.md`). Left to do: install the GitHub App on the
+  repository, invite the editors, and check that an invited editor without a GitHub account can sign in.
+- Concerts: run `scripts/archive_concerts.py` from time to time (README) to keep the CMS list short.
 - Home bio still says "un nouvel EP est annoncé" although "Une place" is out.
 
 ## Images

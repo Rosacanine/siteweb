@@ -4,6 +4,9 @@ https://rosacanine.fr · site statique (HTML, CSS, JavaScript), sans build. Audi
 
 ## 1. Modifier les dates et la bio
 
+Sans toucher aux fichiers : formulaires Pages CMS (https://app.pagescms.org), voir [`docs/guide-editeur.md`](docs/guide-editeur.md).
+Les formulaires sont décrits dans `.pages.yml`. Ce qui suit explique les fichiers eux-mêmes.
+
 ### Concerts : `content/concerts.json`
 
 Les concerts passés sont rangés dans `content/concerts-archive.json` (même format, non proposé dans le CMS). Le site lit les deux fichiers.
