@@ -61,15 +61,20 @@ test('à égalité de date, l\'ordre du fichier est conservé', () => {
     assert.deepStrictEqual(past.map((c) => c.venue), ['premier', 'deuxième', 'troisième']);
 });
 
-test('les concerts passés se séparent en récents (3 mois) et anciens', () => {
+test('les concerts passés récents : 3 mois au plus, 5 au maximum, le reste est ancien', () => {
     const past = [
         { date: '2026-12-01', venue: 'récent' },
         { date: '2026-09-13', venue: 'pile 3 mois' },
         { date: '2026-09-12', venue: 'ancien' }
     ];
-    const { recent, older } = splitRecentPast(past, new Date(2026, 11, 13), 3);
-    assert.deepStrictEqual(recent.map((c) => c.venue), ['récent', 'pile 3 mois']);
-    assert.deepStrictEqual(older.map((c) => c.venue), ['ancien']);
+    const today = new Date(2026, 11, 13);
+    const byMonths = splitRecentPast(past, today, 3, 5);
+    assert.deepStrictEqual(byMonths.recent.map((c) => c.venue), ['récent', 'pile 3 mois']);
+    assert.deepStrictEqual(byMonths.older.map((c) => c.venue), ['ancien']);
+
+    const byCount = splitRecentPast(past, today, 3, 1);
+    assert.deepStrictEqual(byCount.recent.map((c) => c.venue), ['récent']);
+    assert.deepStrictEqual(byCount.older.map((c) => c.venue), ['pile 3 mois', 'ancien']);
 });
 
 test('les données structurées ne contiennent que les concerts à venir', () => {
