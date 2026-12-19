@@ -19,7 +19,7 @@ Deux champs : **Texte court** (toujours visible) et **Suite** (après le bouton 
 3. **Save**.
 
 - Pas besoin de trier : le site classe "à venir" et "passés" tout seul.
-- Sur le site, les concerts passés des 3 derniers mois restent visibles, les plus anciens sont derrière le bouton **+**.
+- Sur le site, les 5 derniers concerts passés (3 derniers mois au plus) restent visibles, les autres sont derrière le bouton **+**.
 - Supprimer : corbeille en haut à droite de la fiche (**Supprimer l'élément**), puis **Save**.
 - Les vieux concerts sont rangés à part par la personne qui gère le dépôt : ils n'apparaissent pas ici.
 

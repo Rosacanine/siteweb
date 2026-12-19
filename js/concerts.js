@@ -8,10 +8,12 @@
 //   venue    lieu
 //   city     ville, peut rester vide
 //
-// Concerts passés : ceux des RECENT_MONTHS derniers mois sont toujours affichés, sous les concerts à venir.
-// Les plus anciens sont derrière le bouton "+" de la section. Pour changer la durée, modifier ce nombre.
+// Concerts passés : on affiche toujours les plus récents, sous les concerts à venir : ceux des RECENT_MONTHS
+// derniers mois, au plus RECENT_MAX. Les autres sont derrière le bouton "+" de la section.
+// Pour changer la durée ou le nombre, modifier les deux constantes ci-dessous.
 (() => {
     const RECENT_MONTHS = 3;
+    const RECENT_MAX = 5;
 
     // ─── Fonctions simples, testées avec node --test ───
 
@@ -56,13 +58,12 @@
         };
     }
 
-    // Sépare les concerts passés (du plus récent au plus ancien) : "recent" = fini depuis moins de `months` mois.
-    function splitRecentPast(pastConcerts, today, months) {
+    // Sépare les concerts passés (du plus récent au plus ancien) : "recent" = finis depuis moins de `months` mois,
+    // au plus `maxCount` ; tout le reste est "older".
+    function splitRecentPast(pastConcerts, today, months, maxCount) {
         const limit = new Date(today.getFullYear(), today.getMonth() - months, today.getDate());
-        return {
-            recent: pastConcerts.filter((concert) => lastDay(concert) >= limit),
-            older: pastConcerts.filter((concert) => lastDay(concert) < limit)
-        };
+        const recent = pastConcerts.filter((concert) => lastDay(concert) >= limit).slice(0, maxCount);
+        return { recent, older: pastConcerts.filter((concert) => !recent.includes(concert)) };
     }
 
     function isValidConcert(concert) {
@@ -170,7 +171,7 @@
             });
             const today = startOfDay(new Date());
             const { upcoming, past } = splitConcerts(valid, today);
-            const { recent, older } = splitRecentPast(past, today, RECENT_MONTHS);
+            const { recent, older } = splitRecentPast(past, today, RECENT_MONTHS, RECENT_MAX);
             renderConcerts('concerts-avenir', upcoming, 'Aucun concert annoncé pour le moment.');
             renderConcerts('concerts-recents', recent, '');
             renderConcerts('concerts-passes', older, '');
