@@ -4,6 +4,7 @@ const assert = require('node:assert');
 const fs = require('node:fs');
 const path = require('node:path');
 const { splitParagraphs } = require('../js/bio.js');
+const { extractVideoId } = require('../js/youtube.js');
 const { formatDateRange, splitConcerts, splitRecentPast, isValidConcert, buildMusicEvents } = require('../js/concerts.js');
 
 const root = path.join(__dirname, '..');
@@ -204,4 +205,38 @@ test('validAlbums garde les albums valides, dans l\'ordre du fichier', () => {
     assert.deepStrictEqual(validAlbums({ albums }).map((album) => album.id), ['a', 'b']);
     assert.deepStrictEqual(validAlbums({}), []);
     assert.deepStrictEqual(validAlbums(null), []);
+});
+
+// ─── Vidéos : content/videos.json ───
+test('extractVideoId reconnaît les formats de liens YouTube', () => {
+    const id = 'xeBsfkXbw5A';
+    [
+        `https://www.youtube.com/watch?v=${id}`,
+        `https://www.youtube.com/watch?v=${id}&t=42s`,
+        `https://youtube.com/watch?feature=share&v=${id}`,
+        `https://m.youtube.com/watch?v=${id}`,
+        `https://music.youtube.com/watch?v=${id}`,
+        `https://youtu.be/${id}`,
+        `https://youtu.be/${id}?si=abcdef`,
+        `https://www.youtube.com/shorts/${id}`,
+        `https://www.youtube.com/embed/${id}`,
+        `https://www.youtube-nocookie.com/embed/${id}`,
+        `https://www.youtube.com/live/${id}`,
+        `  ${id}  `
+    ].forEach((link) => assert.strictEqual(extractVideoId(link), id, link));
+});
+
+test('extractVideoId refuse ce qui n\'est pas un lien de vidéo YouTube', () => {
+    ['', 'bonjour', 'https://example.com/watch?v=xeBsfkXbw5A', 'https://www.youtube.com/@rosacanineofficiel',
+        'https://www.youtube.com/watch?v=court', 'https://youtu.be/', null, undefined, 42
+    ].forEach((link) => assert.strictEqual(extractVideoId(link), null, String(link)));
+});
+
+test('content/videos.json : chaque lien est reconnu et chaque vignette existe', () => {
+    const videos = JSON.parse(fs.readFileSync(path.join(root, 'content/videos.json'), 'utf8'));
+    assert.ok(Array.isArray(videos), 'videos.json doit être une liste');
+    videos.forEach((video) => {
+        assert.ok(extractVideoId(video.url), `lien YouTube non reconnu : ${JSON.stringify(video)}`);
+        if (video.thumbnail) assert.ok(fs.existsSync(path.join(root, video.thumbnail)), `vignette introuvable : ${video.thumbnail}`);
+    });
 });

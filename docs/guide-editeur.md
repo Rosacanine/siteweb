@@ -34,6 +34,16 @@ Deux champs : **Texte court** (toujours visible) et **Suite** (après le bouton 
 - La corbeille retire la photo du carrousel, pas du dossier.
 - Toutes les photos s'affichent en entier, quel que soit leur format.
 
+## Vidéos YouTube
+
+1. **Vidéos YouTube**, puis **Ajouter un élément**.
+2. **Lien YouTube** : coller l'adresse de la vidéo (barre d'adresse du navigateur ou bouton Partager de YouTube). **Vignette** : facultative, à laisser vide pour prendre l'image de YouTube.
+3. **Save**.
+
+- L'ordre de la liste est l'ordre sur le site : déplacer une fiche avec les six points à sa gauche.
+- Supprimer : **Supprimer l'élément**, puis **Save**. La vidéo n'est pas supprimée de YouTube. Sans aucune vidéo dans la liste, la section disparaît du site.
+- Un lien qui n'est pas celui d'une vidéo YouTube est refusé par le formulaire, ou ignoré par le site.
+
 ## Albums et morceaux
 
 1. **Lecteur**, puis **Ajouter un élément** dans **Albums** : identifiant (court, minuscules, sans espace), titre, pochette (carrée de préférence).

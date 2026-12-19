@@ -160,9 +160,9 @@
                 
             </section>
 
-            <!-- BLOC VIDÉO -->
+            <!-- BLOC VIDÉO (caché tant que la liste est vide) -->
 
-            <section class="section-video" id="videos">
+            <section class="section-video" id="videos" hidden>
                 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
                     <symbol id="yt-play" viewBox="0 0 68 48">
                         <path d="M66.52,7.74c-0.78-2.93-2.49-5.41-5.42-6.19C55.79,0,34,0,34,0S12.21,0,6.9,1.55C3.97,2.33,2.27,4.81,1.48,7.74C0.06,13.05,0,24,0,24s0.06,10.95,1.48,16.26c0.78,2.93,2.49,5.41,5.42,6.19C12.21,48,34,48,34,48s21.79,0,27.1-1.55c2.93-0.78,4.64-3.26,5.42-6.19C67.94,34.95,68,24,68,24S67.94,13.05,66.52,7.74z" fill="#FF008C"/>
@@ -170,29 +170,8 @@
                     </symbol>
                 </svg>
                 <h2 class="sr-only">Vidéos</h2>
-                <div class="video-wrap">
-                    <div class="video-main">
-                        <div class="youtube-facade" data-id="xeBsfkXbw5A">
-                            <img src="images/photos/video-1.webp"
-                                 alt="Rosacanine - Cliquez pour lire la vidéo"
-                                 width="960" height="540"
-                                 loading="lazy" decoding="async">
-                            <svg class="play-btn" viewBox="0 0 68 48" aria-hidden="true"><use href="#yt-play"/></svg>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="video-wrap">
-                    <div class="video-main">
-                        <div class="youtube-facade" data-id="cwAK9yIlCEs">
-                            <img src="images/photos/video-2.webp"
-                                 alt="Rosacanine - Cliquez pour lire la vidéo"
-                                 width="960" height="510"
-                                 loading="lazy" decoding="async">
-                            <svg class="play-btn" viewBox="0 0 68 48" aria-hidden="true"><use href="#yt-play"/></svg>
-                        </div>
-                    </div>
-                </div>
+                <!-- Les vidéos viennent de content/videos.json (js/youtube.js) -->
+                <div id="videos-list"></div>
             </section>
 
             <!-- BLOC PHOTOS : les images viennent de content/photos.json -->

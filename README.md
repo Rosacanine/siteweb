@@ -15,6 +15,7 @@ https://rosacanine.fr : site statique (HTML, CSS, JavaScript), sans build, publi
 | `content/bio.json` | `short` (toujours visible) et `more` (suite). Un retour à la ligne (`\n`) = un paragraphe. Écrire `RosaCanine` sans mise en forme : le C rose est ajouté. |
 | `content/photos.json` | Photos du carrousel, dans l'ordre. |
 | `content/player.json` | Albums et morceaux du lecteur. |
+| `content/videos.json` | Vidéos YouTube, dans l'ordre d'affichage. |
 
 Un concert : `{ "date": "2026-12-12", "venue": "Festival Panissal", "city": "La Salvetat Peyralès (12)" },`
 (`date` au format AAAA-MM-JJ, `endDate` facultatif pour une résidence, `city` peut être `""`).
@@ -22,6 +23,8 @@ Un concert : `{ "date": "2026-12-12", "venue": "Festival Panissal", "city": "La 
 Affichage des concerts passés : ceux des **3 derniers mois** sont toujours visibles, les plus anciens sont derrière le bouton **+**. Pour changer la durée : `RECENT_MONTHS` en haut de `js/concerts.js`.
 
 Une photo : `{ "src": "images/photos/rc-e.webp", "alt": "" },` (déposer d'abord le fichier dans `images/photos/`).
+
+Une vidéo : `{ "url": "https://youtu.be/xeBsfkXbw5A" },` (tous les formats de lien YouTube sont reconnus). `thumbnail` est facultatif : une image du site (`"images/photos/video-1.webp"`) à la place de la vignette YouTube. Sans vignette du site, l'image vient de `i.ytimg.com` (YouTube) dès l'affichage de la page.
 
 Un album du lecteur (`active`, en haut du fichier, est l'`id` de l'album affiché à l'ouverture) :
 
@@ -58,7 +61,7 @@ python3 serve.py        # Windows : py serve.py
 
 Ouvrir http://localhost:8000 (arrêt : `Ctrl+C`). Ne pas ouvrir `index.html` par double-clic. Utiliser `serve.py` et non `python -m http.server` : seul `serve.py` permet de se positionner dans un morceau.
 
-À contrôler : concerts et bio, boutons **+** de la bio et des anciens concerts, carrousel, lecteur (clic sur un titre, barre de position, changement d'album), logos des plateformes, console (F12) sans erreur rouge.
+À contrôler : concerts et bio, boutons **+** de la bio et des anciens concerts, vidéos (clic sur la vignette), carrousel, lecteur (clic sur un titre, barre de position, changement d'album), logos des plateformes, console (F12) sans erreur rouge.
 
 ## 3. Mettre en ligne
 
