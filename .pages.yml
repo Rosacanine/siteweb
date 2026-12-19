@@ -1,0 +1,109 @@
+# Pages CMS : formulaires pour modifier le site sans toucher aux fichiers JSON.
+# Les chemins écrits par le CMS (output) n'ont pas de barre oblique au début, comme dans le reste du site.
+
+media:
+  - name: photos
+    label: Photos et pochettes
+    input: images/photos
+    output: images/photos
+    extensions: [webp, jpg, jpeg, png]
+    maxsize: 1MB
+    rename: safe
+  - name: music
+    label: Morceaux (MP3)
+    input: media/music
+    output: media/music
+    extensions: [mp3]
+    maxsize: 20MB
+    rename: safe
+
+content:
+  - name: concerts
+    label: Concerts
+    type: file
+    path: content/concerts.json
+    list: true
+    fields:
+      - name: date
+        label: Date
+        type: date
+        required: true
+        description: Le site classe tout seul les concerts à venir et passés
+        options: { format: yyyy-MM-dd }
+      - name: endDate
+        label: Dernier jour
+        type: date
+        description: Facultatif, pour une résidence de plusieurs jours
+        options: { format: yyyy-MM-dd }
+      - name: venue
+        label: Lieu
+        type: string
+        required: true
+      - name: city
+        label: Ville
+        type: string
+        description: Peut rester vide
+
+  - name: bio
+    label: Biographie
+    type: file
+    path: content/bio.json
+    fields:
+      - name: short
+        label: Texte court (toujours visible)
+        type: text
+        description: Un retour à la ligne = un nouveau paragraphe. Écrire RosaCanine en texte simple (le C rose est ajouté par le site)
+      - name: more
+        label: Suite (après le bouton +)
+        type: text
+        description: Un retour à la ligne = un nouveau paragraphe
+
+  - name: player
+    label: Lecteur (albums et morceaux)
+    type: file
+    path: content/player.json
+    fields:
+      - name: active
+        label: Album affiché à l'ouverture
+        type: string
+        required: true
+        description: L'identifiant (id) d'un des albums ci-dessous
+      - name: albums
+        label: Albums
+        type: object
+        list: true
+        fields:
+          - { name: id, label: Identifiant, type: string, required: true, description: "Court, en minuscules, sans espace (exemple : une-place)" }
+          - { name: title, label: Titre, type: string, required: true }
+          - name: cover
+            label: Pochette
+            type: image
+            required: true
+            options: { media: photos }
+          - name: tracks
+            label: Morceaux (dans l'ordre d'écoute)
+            type: object
+            list: true
+            fields:
+              - { name: title, label: Titre, type: string, required: true }
+              - name: file
+                label: Fichier MP3
+                type: file
+                required: true
+                options: { media: music }
+
+  - name: photos
+    label: Photos du carrousel
+    type: file
+    path: content/photos.json
+    list: true
+    fields:
+      - name: src
+        label: Photo
+        type: image
+        required: true
+        options: { media: photos }
+      - name: alt
+        label: Description (lue par les lecteurs d'écran)
+        type: string
+        description: Facultatif

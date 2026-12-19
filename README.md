@@ -6,6 +6,17 @@ https://rosacanine.fr · site statique (HTML, CSS, JavaScript), sans build. Audi
 
 ### Concerts : `content/concerts.json`
 
+Les concerts passés sont rangés dans `content/concerts-archive.json` (même format, non proposé dans le CMS). Le site lit les deux fichiers.
+Pour garder la liste courte et triée, de temps en temps (en local, après `git pull`) :
+
+```
+python3 scripts/archive_concerts.py --simuler    # voir ce qui serait déplacé
+python3 scripts/archive_concerts.py              # déplacer les concerts déjà passés, puis trier
+node --test test/                                # contrôle, puis commit et push
+```
+
+`--avant 2027-01-01` archive tout ce qui finit avant cette date (pour garder les concerts récents, choisir une date plus ancienne). Rien à installer.
+
 Une ligne par concert :
 
 ```json
@@ -13,12 +24,12 @@ Une ligne par concert :
 ```
 
 - `date` : **AAAA-MM-JJ**. `endDate` (facultatif) : dernier jour d'une résidence. `city` peut être vide (`""`).
-- Pas de tri ni de déplacement à faire : le site classe "à venir" et "passés" avec la date du jour.
+- Pas de tri à faire : le site classe "à venir" et "passés" avec la date du jour.
 - JSON : guillemets droits `"`, virgule à la fin de chaque ligne **sauf la dernière**.
 
 ### Bio : `content/bio.json`
 
-`short` (toujours visible) et `more` (suite) pour l'accueil. Un élément de liste = un paragraphe.
+`short` (toujours visible) et `more` (suite) pour l'accueil : un seul texte chacun, un retour à la ligne (`\n` dans le JSON) = un nouveau paragraphe. Dans le CMS, on tape simplement le texte et on passe à la ligne.
 Écrire `RosaCanine` en texte simple : le C rose est ajouté par le site.
 
 ### Lecteur de musique : `content/player.json`

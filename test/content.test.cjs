@@ -3,13 +3,15 @@ const test = require('node:test');
 const assert = require('node:assert');
 const fs = require('node:fs');
 const path = require('node:path');
+const { splitParagraphs } = require('../js/bio.js');
 const { formatDateRange, splitConcerts, isValidConcert, buildMusicEvents } = require('../js/concerts.js');
 
 const root = path.join(__dirname, '..');
-const concerts = JSON.parse(fs.readFileSync(path.join(root, 'content/concerts.json'), 'utf8'));
+const concerts = ['content/concerts.json', 'content/concerts-archive.json']
+    .flatMap((file) => JSON.parse(fs.readFileSync(path.join(root, file), 'utf8')));
 const bio = JSON.parse(fs.readFileSync(path.join(root, 'content/bio.json'), 'utf8'));
 
-test('chaque concert de content/concerts.json est valide', () => {
+test('chaque concert (liste courante et archive) est valide', () => {
     concerts.forEach((concert, index) => {
         assert.ok(isValidConcert(concert), `ligne ${index + 1} invalide : ${JSON.stringify(concert)}`);
         if (concert.endDate) assert.ok(concert.endDate >= concert.date, `ligne ${index + 1} : endDate avant date`);
@@ -68,9 +70,14 @@ test('les données structurées ne contiennent que les concerts à venir', () =>
 
 test('content/bio.json contient les deux blocs de texte', () => {
     ['short', 'more'].forEach((key) => {
-        assert.ok(Array.isArray(bio[key]) && bio[key].length > 0, `bloc "${key}" absent ou vide`);
-        bio[key].forEach((text) => assert.ok(typeof text === 'string' && text.trim() !== ''));
+        assert.strictEqual(typeof bio[key], 'string', `bloc "${key}" absent ou pas un texte`);
+        assert.ok(splitParagraphs(bio[key]).length > 0, `bloc "${key}" vide`);
     });
+});
+
+test('un retour à la ligne fait un paragraphe, les lignes vides sont ignorées', () => {
+    assert.deepStrictEqual(splitParagraphs('a\n\n  b  \n'), ['a', 'b']);
+    assert.deepStrictEqual(splitParagraphs(''), []);
 });
 
 test('content/photos.json liste des photos qui existent', () => {

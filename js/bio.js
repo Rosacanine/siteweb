@@ -1,9 +1,16 @@
 // Biographie : les textes sont dans content/bio.json.
 // Dans le JSON, le nom du groupe s'écrit simplement "RosaCanine" : le C rose est ajouté ici.
 //
+// Chaque texte est une seule chaîne : un retour à la ligne = un nouveau paragraphe.
+//
 // Dans le HTML, un élément avec data-bio="short" (ou "more") reçoit les paragraphes correspondants.
 (() => {
     const brandName = 'RosaCanine';
+
+    // "a\n\nb\n" -> ["a", "b"] : une ligne = un paragraphe, les lignes vides sont ignorées
+    function splitParagraphs(text) {
+        return text.split('\n').map((line) => line.trim()).filter((line) => line !== '');
+    }
 
     function appendWithBrand(parent, text) {
         text.split(brandName).forEach((part, index) => {
@@ -17,9 +24,9 @@
         });
     }
 
-    function fillBio(element, paragraphs) {
+    function fillBio(element, text) {
         element.textContent = '';
-        paragraphs.forEach((text) => {
+        splitParagraphs(text).forEach((text) => {
             const paragraph = document.createElement('p');
             appendWithBrand(paragraph, text);
             element.appendChild(paragraph);
@@ -37,13 +44,14 @@
             })
             .then((bio) => {
                 elements.forEach((element) => {
-                    const paragraphs = bio[element.dataset.bio];
-                    if (Array.isArray(paragraphs)) fillBio(element, paragraphs);
+                    const text = bio[element.dataset.bio];
+                    if (typeof text === 'string') fillBio(element, text);
                 });
             })
             .catch((error) => console.error('Biographie indisponible', error));
     }
 
+    if (typeof module !== 'undefined') module.exports = { splitParagraphs };
     if (typeof document === 'undefined') return;
     if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', loadBio);
     else loadBio();
