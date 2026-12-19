@@ -136,7 +136,7 @@
             <section class="section-concerts" id="concerts">
                 <div class="titre2">
                     <h2>CONCERTS</h2>
-                    <button id="concerts-toggle" class="btn-toggle" aria-label="Afficher les concerts passés" aria-expanded="false" aria-controls="concerts-passes-bloc">
+                    <button id="concerts-toggle" class="btn-toggle" aria-label="Afficher les anciens concerts" aria-expanded="false" aria-controls="concerts-passes-bloc">
                         <svg viewBox="0 0 24 24" class="toggle-icon">
                             <line x1="12" y1="5" x2="12" y2="19" class="icon-v"></line>
                             <line x1="5" y1="12" x2="19" y2="12" class="icon-h"></line>
@@ -144,12 +144,18 @@
                     </button>
                 </div>
                 <div id="concerts-avenir"></div>
-                <div class="concerts-passes-bloc" id="concerts-passes-bloc">
+                <!-- Concerts passés récents : toujours visibles (durée réglée dans js/concerts.js) -->
+                <div id="concerts-recents-bloc" hidden>
                     <hr class="concerts-separateur">
+                    <div id="concerts-recents"></div>
+                </div>
+                <!-- Concerts plus anciens : derrière le bouton + -->
+                <div class="concerts-passes-bloc" id="concerts-passes-bloc">
+                    <hr class="concerts-separateur" id="concerts-separateur-anciens" hidden>
                     <div id="concerts-passes"></div>
                 </div>
                 
-                <!-- Les concerts viennent de content/concerts.json -->
+                <!-- Les concerts viennent de content/concerts.json et content/concerts-archive.json -->
                 <script src="js/concerts.js"></script>
                 
             </section>
@@ -265,7 +271,7 @@
                 </div>
                 <!-- Plateformes d'écoute : une ligne par plateforme -->
                 <nav class="plateformes" aria-labelledby="plateformes-titre">
-                    <p id="plateformes-titre">Disponible sur</p>
+                    <p id="plateformes-titre" class="sr-only">Disponible sur</p>
                     <ul>
                         <li><a href="https://open.spotify.com/intl-fr/artist/72cAU9wvmAOnqHbEgn7eYL" target="_blank" rel="noopener noreferrer"><img src="images/logo/spotify.webp" alt="Spotify" width="400" height="100" loading="lazy" decoding="async"></a></li>
                         <li><a href="https://www.deezer.com/fr/artist/267788462" target="_blank" rel="noopener noreferrer"><img src="images/logo/deezer.webp" alt="Deezer" width="400" height="112" loading="lazy" decoding="async"></a></li>

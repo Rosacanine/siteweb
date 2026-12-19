@@ -22,5 +22,5 @@
     setupToggle(document.getElementById('bio-toggle'), document.getElementById('bio-suite'),
         'Développer la biographie', 'Réduire la biographie');
     setupToggle(document.getElementById('concerts-toggle'), document.getElementById('concerts-passes-bloc'),
-        'Afficher les concerts passés', 'Masquer les concerts passés');
+        'Afficher les anciens concerts', 'Masquer les anciens concerts');
 })();

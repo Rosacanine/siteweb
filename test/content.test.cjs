@@ -4,7 +4,7 @@ const assert = require('node:assert');
 const fs = require('node:fs');
 const path = require('node:path');
 const { splitParagraphs } = require('../js/bio.js');
-const { formatDateRange, splitConcerts, isValidConcert, buildMusicEvents } = require('../js/concerts.js');
+const { formatDateRange, splitConcerts, splitRecentPast, isValidConcert, buildMusicEvents } = require('../js/concerts.js');
 
 const root = path.join(__dirname, '..');
 const concerts = ['content/concerts.json', 'content/concerts-archive.json']
@@ -59,6 +59,17 @@ test('à égalité de date, l\'ordre du fichier est conservé', () => {
     ];
     const { past } = splitConcerts(list, new Date(2026, 0, 1));
     assert.deepStrictEqual(past.map((c) => c.venue), ['premier', 'deuxième', 'troisième']);
+});
+
+test('les concerts passés se séparent en récents (3 mois) et anciens', () => {
+    const past = [
+        { date: '2026-12-01', venue: 'récent' },
+        { date: '2026-09-13', venue: 'pile 3 mois' },
+        { date: '2026-09-12', venue: 'ancien' }
+    ];
+    const { recent, older } = splitRecentPast(past, new Date(2026, 11, 13), 3);
+    assert.deepStrictEqual(recent.map((c) => c.venue), ['récent', 'pile 3 mois']);
+    assert.deepStrictEqual(older.map((c) => c.venue), ['ancien']);
 });
 
 test('les données structurées ne contiennent que les concerts à venir', () => {
