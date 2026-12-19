@@ -104,12 +104,15 @@ a:hover {
     max-width: 360px;
 }
 
-/* FIXATION DU LECTEUR EN STICKY : la colonne reste visible sous l'en-tête. Si elle est plus haute que l'écran
-   (lecteur + plateformes), elle défile toute seule, sans qu'il faille aller au bas de la page. */
+/* FIXATION DU LECTEUR EN STICKY : la colonne reste visible sous l'en-tête et tient dans la fenêtre.
+   Pochette, commandes et plateformes gardent leur taille ; seule la liste des morceaux défile si la place manque.
+   Sur un écran vraiment très bas, toute la colonne défile en dernier recours. */
 .sticky-player {
     position: sticky;
     top: 200px;
     max-height: calc(100vh - 220px);
+    display: flex;
+    flex-direction: column;
     overflow-y: auto;
     scrollbar-width: thin;
     scrollbar-color: var(--bordure-forte) transparent;
@@ -343,12 +346,18 @@ a:hover {
     flex-direction: column;
     align-items: center;
     gap: 15px;
+    min-height: 0;
+}
+
+.player > * {
+    flex-shrink: 0;
 }
 
 .player .cover {
     position: relative;
     width: 100%;
-    max-width: 220px;
+    /* 220 px au plus ; rétrécit sur les écrans peu hauts pour que le lecteur et les plateformes tiennent (663 px = place du reste) */
+    max-width: clamp(90px, calc(100vh - 663px), 220px);
     margin: 0 auto;
     aspect-ratio: 1 / 1; /* réserve la place avant le chargement de la pochette */
 }
@@ -606,6 +615,12 @@ a:hover {
     padding: 0;
     margin: 0;
     width: 100%;
+    /* Ordinateur : la liste prend la place restante du lecteur et défile seule (voir .sticky-player) */
+    flex: 1 1 auto;
+    min-height: 90px;
+    overflow-y: auto;
+    scrollbar-width: thin;
+    scrollbar-color: var(--bordure-forte) transparent;
 }
 
 .player .tracklist li {
@@ -655,6 +670,7 @@ a:hover {
 .plateformes {
     margin-top: 30px;
     text-align: center;
+    flex: none;
 }
 
 .plateformes p {
@@ -913,6 +929,14 @@ a:hover {
         position: static;
         max-height: none;
         overflow-y: visible;
+    }
+
+    .player .tracklist {
+        overflow-y: visible;
+    }
+
+    .player .cover {
+        max-width: 220px;
     }
 
     .slider-wrap .nav-btn {
