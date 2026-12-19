@@ -27,7 +27,7 @@ Lire d'abord [`README.md`](README.md). Site statique (HTML, CSS, JS sans build),
 **Lecteur (`js/player.js`)**
 - Changer `audio.src` annule l'événement `pause` en attente : `showAlbum` appelle donc `audio.pause()` puis `showPlayState(false)` à la main.
 - La barre de position exige les requêtes HTTP Range : utiliser `serve.py`, pas `python -m http.server`.
-- Le bloc `.sticky-player` (colonne de droite, ordinateur) tient dans la fenêtre : `max-height`, pochette qui rétrécit avec la hauteur (`clamp` dans `.player .cover`) et seule la liste des morceaux défile. Ne pas retirer ces limites, sinon les logos des plateformes sortent de l'écran. Si on change la taille d'un bloc du lecteur ou des plateformes, recalculer le `663px`.
+- Le bloc `.sticky-player` (colonne de droite, ordinateur) tient dans la fenêtre : `max-height`, pochette qui rétrécit avec la hauteur (`clamp` dans `.player .cover`) et seule la liste des morceaux défile. Ne pas retirer ces limites, sinon les logos des plateformes sortent de l'écran. Si on change la taille d'un bloc du lecteur ou des plateformes, recalculer le `580px`.
 
 **Tests dans un navigateur**
 - `scroll-behavior: smooth` fait rater un clic juste après un défilement : utiliser `behavior: 'instant'`.

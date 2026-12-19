@@ -356,8 +356,8 @@ a:hover {
 .player .cover {
     position: relative;
     width: 100%;
-    /* 220 px au plus ; rétrécit sur les écrans peu hauts pour que le lecteur et les plateformes tiennent (663 px = place du reste) */
-    max-width: clamp(90px, calc(100vh - 663px), 220px);
+    /* 220 px au plus ; rétrécit sur les écrans peu hauts pour que le lecteur et les plateformes tiennent (580 px = place du reste) */
+    max-width: clamp(90px, calc(100vh - 580px), 220px);
     margin: 0 auto;
     aspect-ratio: 1 / 1; /* réserve la place avant le chargement de la pochette */
 }
@@ -673,20 +673,12 @@ a:hover {
     flex: none;
 }
 
-.plateformes p {
-    margin-bottom: 14px;
-    color: var(--rose);
-    font-weight: 600;
-    text-transform: uppercase;
-    letter-spacing: 1px;
-}
-
 .plateformes ul {
     display: flex;
     flex-wrap: wrap;
     justify-content: center;
     align-items: center;
-    gap: 16px 24px;
+    gap: 14px 16px;
     list-style: none;
 }
 
@@ -700,7 +692,7 @@ a:hover {
 }
 
 .plateformes img {
-    width: 96px;
+    width: 72px;
     height: auto;
 }
 
