@@ -1,7 +1,7 @@
 # Guide : modifier le site avec Pages CMS
 
 Pages CMS est un site web de formulaires : on y modifie les textes, photos et morceaux sans toucher au code.
-Chaque enregistrement met le site en ligne en 1 à 2 minutes (rafraîchir la page avec Ctrl+F5 si besoin).
+Chaque clic sur **Save** (bouton en haut à droite de chaque formulaire, en anglais) met le site en ligne en 1 à 2 minutes (rafraîchir la page avec Ctrl+F5 si besoin).
 
 ## Se connecter
 
