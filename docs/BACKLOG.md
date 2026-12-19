@@ -3,10 +3,7 @@
 Ideas and postponed work. Done items are removed. Context is in `docs/AUDIT.md`.
 
 ## Player
-- **Real "D'un trait" MP3s.** `content/player.json` has a placeholder "D'un trait" album (cover in place) that reuses the
-  five "Une place" MP3s. Replace the `file` entries with the real tracks, in `media/music/`. Until then, do not publish the
-  block: with two albums the visitors get the album dots and would hear "Une place" under the "D'un trait" cover.
-- **MP3 at 320 kbps** if the WAV masters are found (current files are 160 kbps).
+- **MP3 at 320 kbps**: current files are 160 kbps. WAV masters exist for "D'un trait" (outside the repository), not for "Une place".
 
 ## Content editing
 - Pages CMS is set up (`.pages.yml`, guide in `docs/guide-editeur.md`). Left to do: install the GitHub App on the

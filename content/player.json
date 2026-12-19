@@ -34,24 +34,24 @@
       "cover": "images/photos/pochette-d-un-trait.webp",
       "tracks": [
         {
-          "title": "Réponds-moi",
-          "file": "media/music/reponds-moi.mp3"
+          "title": "Regards",
+          "file": "media/music/regards.mp3"
         },
         {
-          "title": "Des yeux",
-          "file": "media/music/des-yeux.mp3"
+          "title": "Nos histoires",
+          "file": "media/music/nos-histoires.mp3"
         },
         {
-          "title": "Lève la tête",
-          "file": "media/music/leve-la-tete.mp3"
+          "title": "D'un trait",
+          "file": "media/music/d-un-trait.mp3"
         },
         {
-          "title": "Une place",
-          "file": "media/music/une-place.mp3"
+          "title": "Les inflammables",
+          "file": "media/music/les-inflammables.mp3"
         },
         {
-          "title": "A ta mémoire",
-          "file": "media/music/a-ta-memoire.mp3"
+          "title": "TLC",
+          "file": "media/music/tlc.mp3"
         }
       ]
     }
