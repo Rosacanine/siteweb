@@ -33,6 +33,11 @@ Lire d'abord [`README.md`](README.md). Site statique (HTML, CSS, JS sans build),
 - `scroll-behavior: smooth` fait rater un clic juste après un défilement : utiliser `behavior: 'instant'`.
 - Pour les captures et clics réels : Chrome sans interface avec le protocole DevTools (`--headless=new --remote-debugging-port`), pas de `pip` disponible.
 
+**Vidéos (`js/youtube.js`)**
+- `videos.json` est une liste d'objets `{url, thumbnail}` (pas de liste de chaînes, voir plus haut). Les vignettes sont construites par le script : ne pas remettre de HTML en dur dans `index.html`.
+- Un navigateur affiche une image même si le serveur répond 404. YouTube répond pour une vignette absente (`maxresdefault`) par une image de 120 px : l'événement `error` ne suffit pas, d'où le contrôle de `naturalWidth` au `load`.
+- La classe `from-youtube` rogne les bandes noires des vignettes 4/3 de YouTube. Les vignettes du site gardent `height: auto` (aspect d'origine).
+
 **Concerts**
 - `concerts.json` peut être vide (`[]`) : le site affiche alors "Aucun concert annoncé". Les concerts passés vont dans `concerts-archive.json` par `scripts/archive_concerts.py`.
 
