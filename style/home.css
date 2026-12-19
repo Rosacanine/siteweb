@@ -722,6 +722,11 @@ a:hover {
     object-fit: cover;
 }
 
+/* Vignette fournie par YouTube : remplit le cadre 16/9 et rogne les bandes noires de la version 4/3 */
+.youtube-facade img.from-youtube {
+    height: 100%;
+}
+
 .youtube-facade .play-btn {
     position: absolute;
     top: 50%;

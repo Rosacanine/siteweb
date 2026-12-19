@@ -107,3 +107,23 @@ content:
         label: Description (lue par les lecteurs d'écran)
         type: string
         description: Facultatif
+
+  - name: videos
+    label: Vidéos YouTube
+    type: file
+    path: content/videos.json
+    list: true
+    fields:
+      - name: url
+        label: Lien YouTube
+        type: string
+        required: true
+        description: Copier l'adresse de la vidéo depuis YouTube (barre d'adresse ou bouton Partager)
+        pattern:
+          regex: "^https://(www\\.|m\\.|music\\.)?(youtube\\.com|youtu\\.be)/\\S+$"
+          message: Coller un lien YouTube complet, par exemple https://youtu.be/xeBsfkXbw5A
+      - name: thumbnail
+        label: Vignette (facultatif)
+        type: image
+        description: Laisser vide pour prendre la vignette fournie par YouTube
+        options: { media: photos }
